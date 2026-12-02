@@ -26,6 +26,11 @@ export default function Home() {
       path: "/posting",
       className: "design-card",
     },
+    {
+      title: "Crud Page",
+      path: "/crud",
+      className: "design-card",
+    },
   ];
 
   return (

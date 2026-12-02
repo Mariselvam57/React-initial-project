@@ -1,0 +1,18 @@
+export const payload = {
+  user_uuid: "USR001",
+  first_name: "Mariselvam",
+  last_name: "Kumar",
+  email: "mari@gmail.com",
+  phone: "9876543210",
+  age: 27,
+  gender: "Male",
+  city: "Chennai",
+  state: "Tamil Nadu",
+  country: "India",
+  department: "IT",
+  designation: "Python Backend Developer",
+  experience: 3,
+  salary: 35000,
+  skills: ["Python", "Django", "React"],
+  is_active: true,
+};
