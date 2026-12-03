@@ -31,6 +31,16 @@ export default function Home() {
       path: "/crud",
       className: "design-card",
     },
+    {
+      title: "Javascript Post",
+      path: "/javascript_post",
+      className: "design-card",
+    },
+    {
+      title: "Javascript Practice",
+      path: "/javascript_practice",
+      className: "design-card",
+    },
   ];
 
   return (

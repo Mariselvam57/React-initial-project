@@ -7,6 +7,8 @@ import AntDesign from "./Screen/AntDesign";
 import LandingPage from "./Screen/LandingPage";
 import Posting from "./Screen/Posting";
 import Crud from "./Screen/Crud";
+import JavascriptPost from "./Screen/JavascriptPost";
+import JavascriptPractice from "./Screen/JavascriptPractice";
 
 export default function App() {
   return (
@@ -19,6 +21,8 @@ export default function App() {
         <Route path="/landingpage" element={<LandingPage />} />
         <Route path="/posting" element={<Posting />} />
         <Route path="/crud" element={<Crud />} />
+        <Route path="/javascript_post" element={<JavascriptPost />} />
+        <Route path="/javascript_practice" element={<JavascriptPractice />} />
       </Routes>
     </BrowserRouter>
   );

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { dummyDataUrl } from "../constants/constants";
+import { dummyDataUrl, patchDeleteUrl } from "../constants/constants";
 import {
   Button,
   Table,
@@ -21,6 +21,8 @@ export default function Crud() {
   const [showData, setShowData] = useState(false);
   const [loading, setLoading] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [updateMethod, setUpdateMethod] = useState(null);
+  const [originalData, setOriginalData] = useState({});
 
   const [form] = Form.useForm();
 
@@ -39,9 +41,27 @@ export default function Crud() {
       setLoading(true);
 
       if (editingId) {
+        if (updateMethod === "PUT") {
+          await axios.put(`${patchDeleteUrl}${editingId}/`, values);
+
+          message.success("User Fully updated using Put");
+        } else if (updateMethod === "PATCH") {
+          // Find only changed fields
+          const changedFields = Object.fromEntries(
+            Object.entries(values).filter(
+              ([key, value]) => value !== originalData[key],
+            ),
+          );
+
+          if (Object.keys(changedFields).length === 0) {
+            message.info("No changes found!");
+            return;
+          }
+
+          await axios.patch(`${patchDeleteUrl}${editingId}/`, changedFields);
+          message.success("User partially updated using PATCH!");
+        }
         // PATCH: this is the axios.patch
-        await axios.patch(`${dummyDataUrl}${editingId}/`, values);
-        message.success("User updated successfully!");
       } else {
         // CREATE
         await axios.post(dummyDataUrl, values);
@@ -50,6 +70,8 @@ export default function Crud() {
 
       form.resetFields();
       setEditingId(null);
+      setUpdateMethod(null);
+
       // Refresh table after creating user
       await GetApi();
     } catch (error) {
@@ -63,6 +85,7 @@ export default function Crud() {
   // EDIT: load row into the form
   const handleEdit = (record) => {
     setEditingId(record.id);
+    setOriginalData(record);
     form.setFieldsValue(record);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -75,7 +98,7 @@ export default function Crud() {
   // DELETE
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`${dummyDataUrl}${id}/`);
+      await axios.delete(`${patchDeleteUrl}${id}/`);
       message.success("User deleted successfully!");
 
       if (editingId === id) handleCancelEdit();
@@ -263,10 +286,37 @@ export default function Crud() {
           </Row>
 
           <Space>
-            <Button type="primary" htmlType="submit" loading={loading}>
-              {editingId ? "Update" : "Submit"}
-            </Button>
-            {editingId && <Button onClick={handleCancelEdit}>Cancel</Button>}
+            {!editingId ? (
+              <Button type="primary" htmlType="submit" loading={loading}>
+                Submit
+              </Button>
+            ) : (
+              <>
+                <Button
+                  type="primary"
+                  loading={loading}
+                  onClick={() => {
+                    setUpdateMethod("PUT");
+                    form.submit();
+                  }}
+                >
+                  PUT Update
+                </Button>
+
+                <Button
+                  type="primary"
+                  loading={loading}
+                  onClick={() => {
+                    setUpdateMethod("PATCH");
+                    form.submit();
+                  }}
+                >
+                  PATCH Update
+                </Button>
+
+                <Button onClick={handleCancelEdit}>Cancel</Button>
+              </>
+            )}
           </Space>
         </Form>
       </Card>
