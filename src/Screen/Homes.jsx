@@ -41,6 +41,21 @@ export default function Home() {
       path: "/javascript_practice",
       className: "design-card",
     },
+    {
+      title: "Get Data",
+      path: "get_only",
+      className: "design-card",
+    },
+    {
+      title: "Post Data",
+      path: "post_only",
+      className: "design-card",
+    },
+    {
+      title: "Logout",
+      path: "logout",
+      className: "design-card",
+    },
   ];
 
   return (
