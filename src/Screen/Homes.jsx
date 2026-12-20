@@ -99,7 +99,7 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="footer">© 2026 MyWebsite. All rights reserved.</footer>
+      <footer className="footer">© 2027 MyWebsite. All rights reserved.</footer>
     </div>
   );
 }

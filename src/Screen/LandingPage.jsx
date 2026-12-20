@@ -1071,7 +1071,7 @@ export default function LandingPage() {
                   <p>Scalable digital platforms</p>
                 </div>
                 <div>
-                  <p>Improved workflow efficiencyyyyyyy</p>
+                  <p>Improvedd workflow efficiencyyyyyyy</p>
                 </div>
               </div>
             </div>

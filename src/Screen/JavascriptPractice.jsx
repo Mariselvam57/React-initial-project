@@ -111,7 +111,7 @@ export default function JavascriptPractice() {
   return (
     <div>
       <h1>JavascriptPractice</h1>
-      <Button onClick={handleCheck}> Check Console </Button>
+      <Button onClick={handleCheck}> Check Consolee </Button>
     </div>
   );
 }

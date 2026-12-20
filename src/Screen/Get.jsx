@@ -21,6 +21,7 @@ export default function Get() {
   return (
     <div>
       <h1>Get</h1>
+      <p>get all data here</p>
       {data.map((item) => (
         <div key={item.id}>
           <h3>{item.first_name}</h3>
