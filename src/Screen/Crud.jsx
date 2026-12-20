@@ -211,6 +211,7 @@ export default function Crud() {
 
             <Col xs={24} sm={12} md={8}>
               <Form.Item
+                
                 label="Email"
                 name="email"
                 rules={[
