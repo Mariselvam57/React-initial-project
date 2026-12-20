@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Button, Input, message } from "antd";
 import "../Styles/styles.css";
-import Password from "antd/es/input/Password";
 import { useNavigate } from "react-router-dom";
 
 export default function AntDesign() {
@@ -14,15 +13,9 @@ export default function AntDesign() {
 
   function handleLogin() {
     if (username === crt_userName && password === crt_password) {
+      localStorage.setItem("userData", JSON.stringify({ username }));
       message.success("Login successfully");
       navigate("/about");
-
-      const user = {
-        username: username,
-        password: password,
-      };
-
-      localStorage.setItem("userData", JSON.stringify(user));
     } else {
       message.error("Invalid Username or Password");
     }
@@ -49,6 +42,7 @@ export default function AntDesign() {
               className="antinput"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onPressEnter={handleLogin}
             />
           </div>
           <Button type="primary" className="btn" onClick={handleLogin}>
