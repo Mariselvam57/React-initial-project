@@ -7,6 +7,7 @@ export default function Hide() {
         <th>Name</th>
         <td>hello</td>
         <td>hii</td>
+        <td>jiii</td>
       </table>
     </div>
   );
